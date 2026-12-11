@@ -149,6 +149,13 @@ static const NSTimeInterval kLoadingTimeout = 60.0;
 - (void)startLoading {
     [self.loadingOverlay setStage:@"Preparing compatibility layer" detail:nil];
 
+    // Pass UA-based browser checks before loading the first document. Keep the
+    // iPad desktop identity; polyfills and transforms still use the real iOS version.
+    BOOL useDesktopUserAgent = UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad;
+    _webView.customUserAgent = useDesktopUserAgent
+        ? @"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15"
+        : @"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1";
+
     [self injectIOSVersion];
     [self injectCustomCSS];
     [self injectScriptNamed:@"legacy-transpiler"];
