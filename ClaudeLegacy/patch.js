@@ -1,4 +1,16 @@
 (function () {
+  // The inline sign-in script probes lookbehind before the transpiler sees it.
+  // Bypass only that constructor probe; actual patterns use removeLookbehind.
+  var NativeRegExp = window.RegExp;
+  window.RegExp = new Proxy(NativeRegExp, {
+    construct: function (target, args, newTarget) {
+      if (args[0] === "(?<=a)b") {
+        args[0] = "b";
+      }
+      return Reflect.construct(target, args, newTarget);
+    },
+  });
+
   const BASE_URL =
     "https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1";
 //  const BASE_URL = window.location.href
