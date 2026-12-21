@@ -105,11 +105,26 @@
     window.LegacyTranspiler.init({
       BASE_URL,
       runScript: (code, src) => {
-        window.webkit.messageHandlers.patchScript.postMessage({
-          code: code,
-          file: shortName(src),
-        });
-        scheduleReadyCheck();
+        const execute = () => {
+          window.webkit.messageHandlers.patchScript.postMessage({
+            code: code + "\n//# sourceURL=" + src.replace(/[\r\n\u2028\u2029]/g, "") + "\n",
+            file: shortName(src),
+          });
+          scheduleReadyCheck();
+        };
+
+        // The native bridge executes classic scripts immediately. Wait until
+        // HTML parsing has finished so app modules can find their DOM targets.
+        if (document.readyState === "loading") {
+          const onReadyStateChange = () => {
+            if (document.readyState === "loading") return;
+            document.removeEventListener("readystatechange", onReadyStateChange);
+            execute();
+          };
+          document.addEventListener("readystatechange", onReadyStateChange);
+        } else {
+          execute();
+        }
       },
       target: {
         platform: 'iOS',
