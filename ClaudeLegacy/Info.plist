@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Take photos to attach to your conversations in Claude.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Record audio when capturing video to attach to your conversations in Claude.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose photos and videos to attach to your conversations in Claude.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
