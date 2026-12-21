@@ -9,6 +9,11 @@ ARCHIVE_PATH="${BUILD_DIR}/ClaudeLegacy.xcarchive"
 OUTPUT_DIR="${BUILD_DIR}/output"
 IPA_NAME="ClaudeLegacy.ipa"
 
+if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "$1" != "--serve" ]; }; then
+    echo "Usage: $0 [--serve]" >&2
+    exit 2
+fi
+
 echo "=== ClaudeLegacy IPA Builder ==="
 
 # Initialize only missing dependencies; do not reset a developer's submodule edits.
@@ -67,3 +72,7 @@ echo ""
 echo "=== Done ==="
 echo "IPA: ${OUTPUT_DIR}/${IPA_NAME}"
 echo "Size: $(du -h "${OUTPUT_DIR}/${IPA_NAME}" | cut -f1)"
+
+if [ "${1:-}" = "--serve" ]; then
+    exec python3 "${PROJECT_DIR}/scripts/serve-ipa.py"
+fi

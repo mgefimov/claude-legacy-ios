@@ -5,6 +5,8 @@
 - Initialize dependencies: `git submodule update --init --recursive`.
 - Requires Xcode, Node.js and Yarn Classic (1.x).
 - Build an unsigned IPA: `./scripts/build.sh` → `build/output/ClaudeLegacy.ipa`.
+- Build and serve an install QR: `./scripts/build.sh --serve`, or serve an
+  existing IPA with `python3 scripts/serve-ipa.py` (same Wi-Fi, TrollStore URL Scheme enabled).
 - Xcode builds the transpiler automatically via `scripts/build-transpiler.sh`.
   Edit TypeScript in `packages/legacy-transpiler/src/`, never generated JS.
 - Library checks: `yarn --cwd packages/legacy-transpiler test` and
