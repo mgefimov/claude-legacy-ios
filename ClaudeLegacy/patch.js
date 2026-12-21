@@ -28,6 +28,7 @@
   };
 
   const reportError = (message, fatal) => {
+    console.error("[legacy] " + message);
     status({ stage: "error", message: String(message), fatal: !!fatal });
   };
 
@@ -123,18 +124,22 @@
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
       for (const node of mutation.addedNodes) {
-        if (node.tagName === "SCRIPT" && node.src && node.src.includes('index')) {
+        // Claude's entry is now also served as signin-*.js or shared-*.js.
+        // Run app modules through the transpiler before WebKit parses them.
+        if (node.tagName === "SCRIPT" && node.src &&
+            node.src.startsWith(BASE_URL + "/") &&
+            (node.type === "module" || /\/index-[^/]+\.js(?:[?#]|$)/.test(node.src))) {
           node.type = "javascript/blocked";
           const src = node.src;
+          const fail = (e) => reportError(
+            "Failed to transpile " + shortName(src) + ": " + (e && e.message ? e.message : e),
+            true
+          );
           try {
-            window.LegacyTranspiler.loadCode(src)
+            console.info("[legacy] Intercepted module: " + shortName(src));
+            Promise.resolve(window.LegacyTranspiler.loadCode(src)).catch(fail);
           } catch (e) {
-            // The entry chunk is blocked at this point, so failing here means
-            // nothing will ever render.
-            reportError(
-              "Failed to transpile " + shortName(src) + ": " + (e && e.message ? e.message : e),
-              true
-            );
+            fail(e);
           }
         }
       }
