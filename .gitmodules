@@ -1,3 +1,7 @@
 [submodule "Polyfills"]
-	path = Polyfills
+	path = packages/Polyfills
 	url = git@github.com:PoomSmart/Polyfills.git
+[submodule "legacy-transpiler"]
+	path = packages/legacy-transpiler
+	url = https://github.com/mgefimov/legacy-transpiler.git
+	branch = main

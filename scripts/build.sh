@@ -1,7 +1,7 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 
-PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROJECT="ClaudeLegacy.xcodeproj"
 SCHEME="ClaudeLegacy"
 BUILD_DIR="${PROJECT_DIR}/build"
@@ -11,11 +11,12 @@ IPA_NAME="ClaudeLegacy.ipa"
 
 echo "=== ClaudeLegacy IPA Builder ==="
 
-# Init submodules if needed
-if [ ! -f "${PROJECT_DIR}/Polyfills/layout/Library/Application Support/Polyfills/polyfills.js" ]; then
-    echo ">> Initializing submodules..."
-    cd "${PROJECT_DIR}"
-    git submodule update --init --recursive
+# Initialize only missing dependencies; do not reset a developer's submodule edits.
+if [ ! -d "${PROJECT_DIR}/packages/Polyfills/layout/Library/Application Support/Polyfills/scripts" ]; then
+    git -C "${PROJECT_DIR}" submodule update --init --recursive -- packages/Polyfills
+fi
+if [ ! -f "${PROJECT_DIR}/packages/legacy-transpiler/src/index.ts" ]; then
+    git -C "${PROJECT_DIR}" submodule update --init --recursive -- packages/legacy-transpiler
 fi
 
 # Clean previous build

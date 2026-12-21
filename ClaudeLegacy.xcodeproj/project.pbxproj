@@ -20,7 +20,6 @@
 		CEADC8472F5E8F29000F74EA /* ClaudeLegacyUITestsLaunchTests.m in Sources */ = {isa = PBXBuildFile; fileRef = CEADC8462F5E8F29000F74EA /* ClaudeLegacyUITestsLaunchTests.m */; };
 		CEADC8662F5E8F29000F74EA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CEADC82E2F5E8F29000F74EA /* Assets.xcassets */; };
 		E92D5D8E2FC17322005460E8 /* patch.js in Resources */ = {isa = PBXBuildFile; fileRef = CEADC85D2F5E8F29000F74EA /* patch.js */; };
-		E934A9723055443800056BAB /* legacy-transpiler.js in Resources */ = {isa = PBXBuildFile; fileRef = E934A9713055443800056BAB /* legacy-transpiler.js */; };
 		E9AA10032FD0000000000003 /* LoadingOverlayView.m in Sources */ = {isa = PBXBuildFile; fileRef = E9AA10022FD0000000000002 /* LoadingOverlayView.m */; };
 /* End PBXBuildFile section */
 
@@ -55,7 +54,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		CE123A582F5EDE2C008A1A3A /* Polyfills */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Polyfills; path = "Polyfills/layout/Library/Application Support/Polyfills"; sourceTree = "<group>"; };
+		CE123A582F5EDE2C008A1A3A /* Polyfills */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Polyfills; path = "packages/Polyfills/layout/Library/Application Support/Polyfills"; sourceTree = "<group>"; };
 		CE123A5A2F5EDE2D008A1A3A /* PolyfillsLoader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PolyfillsLoader.h; sourceTree = "<group>"; };
 		CE123A5B2F5EDE2D008A1A3A /* PolyfillsLoader.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PolyfillsLoader.m; sourceTree = "<group>"; };
 		CEADC8142F5E8F26000F74EA /* ClaudeLegacy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClaudeLegacy.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -76,7 +75,6 @@
 		CEADC8442F5E8F29000F74EA /* ClaudeLegacyUITests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ClaudeLegacyUITests.m; sourceTree = "<group>"; };
 		CEADC8462F5E8F29000F74EA /* ClaudeLegacyUITestsLaunchTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ClaudeLegacyUITestsLaunchTests.m; sourceTree = "<group>"; };
 		CEADC85D2F5E8F29000F74EA /* patch.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = patch.js; sourceTree = "<group>"; };
-		E934A9713055443800056BAB /* legacy-transpiler.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "legacy-transpiler.js"; sourceTree = "<group>"; };
 		E9AA10012FD0000000000001 /* LoadingOverlayView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LoadingOverlayView.h; sourceTree = "<group>"; };
 		E9AA10022FD0000000000002 /* LoadingOverlayView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LoadingOverlayView.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -140,7 +138,6 @@
 				CEADC8232F5E8F26000F74EA /* SceneDelegate.m */,
 				CEADC8252F5E8F26000F74EA /* ViewController.h */,
 				CEADC8262F5E8F26000F74EA /* ViewController.m */,
-				E934A9713055443800056BAB /* legacy-transpiler.js */,
 				CEADC8282F5E8F26000F74EA /* LaunchScreen.storyboard */,
 				CEADC82B2F5E8F26000F74EA /* Main.storyboard */,
 				CEADC82E2F5E8F29000F74EA /* Assets.xcassets */,
@@ -178,6 +175,7 @@
 				CEADC8102F5E8F26000F74EA /* Sources */,
 				CEADC8112F5E8F26000F74EA /* Frameworks */,
 				CEADC8122F5E8F26000F74EA /* Resources */,
+				E9AA20012FD0000000000001 /* Build legacy-transpiler */,
 				CEADC86C2F5E8F29000F74EA /* Embed App Extensions */,
 			);
 			buildRules = (
@@ -273,7 +271,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				CE123A592F5EDE2C008A1A3A /* Polyfills in Resources */,
-				E934A9723055443800056BAB /* legacy-transpiler.js in Resources */,
 				CEADC82D2F5E8F26000F74EA /* Main.storyboard in Resources */,
 				E92D5D8E2FC17322005460E8 /* patch.js in Resources */,
 				CEADC82A2F5E8F26000F74EA /* LaunchScreen.storyboard in Resources */,
@@ -296,6 +293,26 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		E9AA20012FD0000000000001 /* Build legacy-transpiler */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/scripts/build-transpiler.sh",
+			);
+			name = "Build legacy-transpiler";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/legacy-transpiler.js",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "\"${SRCROOT}/scripts/build-transpiler.sh\" \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		CEADC8102F5E8F26000F74EA /* Sources */ = {
@@ -481,6 +498,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ClaudeLegacy/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Claude;
@@ -516,6 +534,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ClaudeLegacy/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Claude;
